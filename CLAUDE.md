@@ -15,7 +15,7 @@ git status -sb
 - `[ahead N]` → an unpushed commit is already here. Find out what it is before adding to it.
 - Read what is coming in, not just the counts: `git log --oneline HEAD..origin/main` and `git diff HEAD...origin/main`. Incoming changes are usually content, so they may contradict whatever you are about to write.
 
-Skipping this costs a rejected push and a conflicted rebase in a 62 KB single-file site. It has already happened once.
+Skipping this costs a rejected push and a conflicted rebase in a single-file site. It has already happened once.
 
 ## 2. Do not run git commands that write.
 
@@ -31,7 +31,7 @@ To find out whether a rebase would conflict without touching this working tree, 
 
 ## 3. Edit by anchoring, never by line number or bare index.
 
-The site is one 62 KB HTML file with the design system inlined. Every programmatic edit must anchor on a unique string and assert it matches **exactly once** before replacing. A bare `.index()` on this file once produced a negative-length slice, which is an empty string, and replacing on an empty string inserts between every character. `brand/index.html` went from 52 KB to 50 MB.
+The site is one HTML file with the design system inlined. Every programmatic edit must anchor on a unique string and assert it matches **exactly once** before replacing. A bare `.index()` on this file once produced a negative-length slice, which is an empty string, and replacing on an empty string inserts between every character. `brand/index.html` went from 52 KB to 50 MB.
 
 Never re-type file content from tool output; it may have been truncated. Read, modify, write.
 
@@ -66,8 +66,6 @@ Coral marks what you can act on. Never put it on `COMPLETE`; that spends the lou
 ## 6. Deploy
 
 Push to `main` auto-deploys to https://frontiercreatives.design via Vercel, usually inside a minute. There is no build step to babysit. If a change does not appear, check `git status -sb` for `[ahead N]` before blaming the deploy or a cache.
-
-`assets/` here is a working copy mirrored by hand from the `design-system` repo's `FC DS/assets/`. If you add an asset, add it in both.
 
 ## 7. If you are working through the Claude desktop device bridge
 
